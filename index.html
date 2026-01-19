@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VamiHealth - Digital Healthcare Solutions | EMR, Teleconsultation & ABDM Integration</title>
+    <meta name="description" content="Transform your healthcare practice with VamiHealth's modern EMR/EHR, teleconsultation, and ABDM-compliant digital health solutions.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Professional Healthcare Color Palette */
+            --primary: #2D5F8D;
+            --primary-dark: #1E4465;
+            --primary-light: #EBF2F7;
+            --accent: #4A9B8E;
+            --accent-dark: #3A7B70;
+            --text-primary: #1A2332;
+            --text-secondary: #5A6C7D;
+            --text-muted: #8B9BAA;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F7F9FB;
+            --bg-tertiary: #EDF1F5;
+            --border: #E0E6ED;
+            --success: #4A9B8E;
+            --warning: #D97B4A;
+            
+            /* Typography */
+            --font-display: 'Epilogue', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            
+            /* Spacing */
+            --section-padding: 120px;
+            --container-width: 1200px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            line-height: 1.7;
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+        
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        
+        .logo-svg {
+            height: 50px;
+            width: auto;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Nav CTA Button - ensure white text */
+        .nav-cta {
+            color: white !important;
+            padding: 12px 24px !important;
+        }
+        
+        .nav-cta::after {
+            display: none;
+        }
+        
+        .nav-cta:hover {
+            color: white !important;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            font-family: var(--font-body);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(45, 95, 141, 0.25);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 95, 141, 0.35);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: var(--section-padding);
+            background: linear-gradient(135deg, #F8FAFB 0%, #EFF4F8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(45, 95, 141, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.05); }
+        }
+        
+        .hero-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            color: var(--text-primary);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+        
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+        
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .hero-image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23F7F9FB" width="800" height="600"/><rect fill="%232D5F8D" width="800" height="80"/><circle fill="white" opacity="0.2" cx="40" cy="40" r="12"/><circle fill="white" opacity="0.2" cx="70" cy="40" r="12"/><circle fill="white" opacity="0.2" cx="100" cy="40" r="12"/><rect fill="white" x="40" y="120" width="720" height="80" rx="12"/><rect fill="%23E0E6ED" x="60" y="140" width="200" height="16" rx="8"/><rect fill="%23E0E6ED" x="60" y="168" width="140" height="12" rx="6"/><rect fill="white" x="40" y="220" width="350" height="160" rx="12"/><rect fill="%234A9B8E" x="60" y="240" width="120" height="40" rx="8"/><rect fill="%23E0E6ED" x="200" y="250" width="160" height="20" rx="10"/><rect fill="%23E0E6ED" x="60" y="300" width="310" height="12" rx="6"/><rect fill="%23E0E6ED" x="60" y="324" width="280" height="12" rx="6"/><rect fill="%23E0E6ED" x="60" y="348" width="240" height="12" rx="6"/><rect fill="white" x="410" y="220" width="350" height="160" rx="12"/><rect fill="%23E0E6ED" x="430" y="240" width="280" height="16" rx="8"/><rect fill="%23E0E6ED" x="430" y="270" width="310" height="12" rx="6"/><rect fill="%23E0E6ED" x="430" y="294" width="260" height="12" rx="6"/><rect fill="%23E0E6ED" x="430" y="318" width="310" height="12" rx="6"/><rect fill="%23E0E6ED" x="430" y="342" width="220" height="12" rx="6"/><rect fill="white" x="40" y="400" width="720" height="60" rx="12"/><rect fill="%232D5F8D" x="640" y="415" width="100" height="30" rx="8"/><text x="660" y="435" fill="white" font-family="Arial" font-size="14" font-weight="bold">Save</text></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: none;
+        }
+        
+        .stats-badge {
+            position: absolute;
+            bottom: 40px;
+            left: -40px;
+            background: white;
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInLeft 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+        }
+        
+        .stats-badge .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: var(--font-display);
+        }
+        
+        .stats-badge .label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Trust Bar */
+        .trust-bar {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .trust-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+            text-align: center;
+        }
+        
+        .trust-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .trust-badge {
+            padding: 16px 32px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .trust-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: var(--section-padding) 0;
+            background: var(--bg-primary);
+        }
+        
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .section-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .product-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-light), rgba(0, 217, 184, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+        
+        .product-card h3 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .product-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        
+        .product-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+        
+        .product-link:hover {
+            gap: 12px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: var(--section-padding) 0;
+            background: var(--bg-secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        
+        .features-grid:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .features-grid:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .feature-content h3 {
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        
+        .feature-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        
+        .feature-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .feature-image {
+            width: 100%;
+            height: 480px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480"><rect fill="%23F7F9FB" width="600" height="480"/><rect fill="white" x="40" y="40" width="520" height="400" rx="12"/><rect fill="%232D5F8D" x="60" y="60" width="480" height="60" rx="8"/><circle fill="white" opacity="0.3" cx="90" cy="90" r="15"/><rect fill="white" opacity="0.3" x="120" y="80" width="200" height="20" rx="10"/><rect fill="%23E0E6ED" x="60" y="140" width="220" height="120" rx="8"/><rect fill="%234A9B8E" x="75" y="155" width="60" height="60" rx="30"/><rect fill="%23E0E6ED" x="145" y="165" width="120" height="16" rx="8"/><rect fill="%23E0E6ED" x="145" y="190" width="90" height="12" rx="6"/><rect fill="%23E0E6ED" x="75" y="230" width="190" height="12" rx="6"/><rect fill="%23E0E6ED" x="300" y="140" width="260" height="120" rx="8"/><rect fill="%23E0E6ED" x="315" y="155" width="230" height="16" rx="8"/><rect fill="%23E0E6ED" x="315" y="180" width="200" height="12" rx="6"/><rect fill="%23E0E6ED" x="315" y="200" width="230" height="12" rx="6"/><rect fill="%23E0E6ED" x="315" y="220" width="180" height="12" rx="6"/><rect fill="%232D5F8D" x="450" y="230" width="100" height="20" rx="10"/><rect fill="%23E0E6ED" x="60" y="280" width="500" height="60" rx="8"/><rect fill="%23E0E6ED" x="75" y="295" width="150" height="14" rx="7"/><rect fill="%23E0E6ED" x="75" y="315" width="200" height="10" rx="5"/><rect fill="%234A9B8E" x="480" y="295" width="65" height="30" rx="8"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .feature-image::before {
+            content: '';
+            display: none;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: var(--section-padding) 0;
+            background: var(--bg-primary);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stars {
+            color: #FFB300;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .author-info h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: var(--section-padding) 0;
+            background: var(--bg-secondary);
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 32px;
+            padding: 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .cta-box h2 {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-box p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-white:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 80px 0 40px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        
+        .footer-links h4 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 15px;
+        }
+        
+        .footer-links ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            :root {
+                --section-padding: 80px;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-content h1 {
+                font-size: 48px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 16px 24px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .cta-box {
+                padding: 60px 32px;
+            }
+            
+            .cta-box h2 {
+                font-size: 32px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-svg" viewBox="0 0 250 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#2D5F8D;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#4A9B8E;stop-opacity:1" />
+                    </linearGradient>
+                  </defs>
+                  <g id="logo-icon">
+                    <rect x="4" y="8" width="44" height="44" rx="12" fill="url(#iconGradient)"/>
+                    <path d="M26 20.5C23.5 18 19.5 18 19.5 22.5C19.5 25.5 22 28.5 26 32.5C30 28.5 32.5 25.5 32.5 22.5C32.5 18 28.5 18 26 20.5Z" fill="white" opacity="0.95"/>
+                    <path d="M14 30 L18 30 L20 26 L22 34 L24 24 L26 30 L38 30" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                    <g opacity="0.6">
+                      <rect x="35" y="14" width="1.5" height="5" rx="0.75" fill="white"/>
+                      <rect x="33.25" y="15.75" width="5" height="1.5" rx="0.75" fill="white"/>
+                    </g>
+                  </g>
+                  <g id="logo-text">
+                    <text x="60" y="39" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#334155">Vami</text>
+                    <text x="130" y="39" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#2D5F8D">Health</text>
+                  </g>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#testimonials">Success Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn btn-primary nav-cta">Get Started</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Transform Healthcare with <span class="highlight">Digital Excellence</span></h1>
+                <p>Empower your practice with India's most comprehensive EMR/EHR solution. ABDM-compliant, specialty-focused, and built for modern healthcare delivery.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Schedule Demo</a>
+                    <a href="#products" class="btn btn-secondary">Explore Products</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                </div>
+                <div class="stats-badge">
+                    <div class="number">500+</div>
+                    <div class="label">Healthcare Providers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-container">
+            <div class="trust-label">Trusted & Certified</div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="trust-icon">✓</div>
+                    ABDM Compliant
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">✓</div>
+                    ISO 27001 Certified
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">✓</div>
+                    HIPAA Ready
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-icon">✓</div>
+                    ICD 10/11 Integrated
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Solutions</div>
+                <h2 class="section-title">Complete Digital Health Ecosystem</h2>
+                <p class="section-description">Comprehensive suite of healthcare solutions designed to streamline operations, enhance patient care, and ensure regulatory compliance.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">📋</div>
+                    <h3>EMR / EHR</h3>
+                    <p>Intelligent electronic medical records system with ICD-10/11, SNOMED CT integration, and seamless clinical workflow management.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">💬</div>
+                    <h3>TeleConsultation</h3>
+                    <p>ABDM-compliant teleconsultation platform with HD video, digital prescriptions, and integrated patient history access.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">👶</div>
+                    <h3>Gyne & Obstetrics</h3>
+                    <p>Specialized module for pregnancy tracking, prenatal care, and comprehensive gynecological health management.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🤰</div>
+                    <h3>Pregnancy Wellness</h3>
+                    <p>Patient-facing app delivering personalized pregnancy guidance, milestones, and health insights for expecting mothers.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🦷</div>
+                    <h3>Dental Solution</h3>
+                    <p>Complete dental practice management with charting, treatment plans, imaging integration, and appointment scheduling.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔗</div>
+                    <h3>ABDM SaaS</h3>
+                    <p>Plug-and-play ABDM integration for seamless health data exchange and digital health record management.</p>
+                    <a href="#" class="product-link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-content">
+                    <h3>ABDM-Native Health Information Exchange</h3>
+                    <p>Seamlessly integrated with India's Ayushman Bharat Digital Mission, enabling secure health data exchange across the entire healthcare ecosystem.</p>
+                    <ul class="feature-list">
+                        <li><span class="check-icon">✓</span> Health Information Provider (HIP)</li>
+                        <li><span class="check-icon">✓</span> Health Information User (HIU)</li>
+                        <li><span class="check-icon">✓</span> Personal Health Records (PHR)</li>
+                        <li><span class="check-icon">✓</span> Real-time Data Sync</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Explore ABDM Features</a>
+                </div>
+                <div class="feature-image">
+                    <!-- Replace with your actual screenshot -->
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-content">
+                    <h3>Intelligent Clinical Documentation</h3>
+                    <p>Advanced EMR with smart templates, ICD-10/11 coding, SNOMED CT terminology, and AI-powered clinical decision support for accurate, efficient documentation.</p>
+                    <ul class="feature-list">
+                        <li><span class="check-icon">✓</span> Smart Clinical Templates</li>
+                        <li><span class="check-icon">✓</span> ICD-10/11 & SNOMED CT</li>
+                        <li><span class="check-icon">✓</span> E-Prescribing with Drug Database</li>
+                        <li><span class="check-icon">✓</span> Lab & Imaging Integration</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">See EMR in Action</a>
+                </div>
+                <div class="feature-image">
+                    <!-- Replace with your actual screenshot -->
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-content">
+                    <h3>Specialty-Focused Modules</h3>
+                    <p>Tailored workflows for gynecology, obstetrics, dentistry, and more. Each module designed by specialists for specialists.</p>
+                    <ul class="feature-list">
+                        <li><span class="check-icon">✓</span> Pregnancy Tracking & Alerts</li>
+                        <li><span class="check-icon">✓</span> Dental Charting & Imaging</li>
+                        <li><span class="check-icon">✓</span> Specialty Templates</li>
+                        <li><span class="check-icon">✓</span> Custom Workflows</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">View Specialties</a>
+                </div>
+                <div class="feature-image">
+                    <!-- Replace with your actual screenshot -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Healthcare Providers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Patients Managed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime Guaranteed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Success Stories</div>
+                <h2 class="section-title">Trusted by Healthcare Professionals</h2>
+                <p class="section-description">See how dChikitsa is transforming healthcare delivery across India</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"VamiHealth's EMR has completely transformed our clinic operations. The ABDM integration is seamless, and patient data management has never been easier."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DK</div>
+                        <div class="author-info">
+                            <h4>Dr. Kavita Sharma</h4>
+                            <p>Gynecologist, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The teleconsultation feature helped us continue serving patients during the pandemic. Now it's an integral part of our practice."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RA</div>
+                        <div class="author-info">
+                            <h4>Dr. Rajesh Agarwal</h4>
+                            <p>General Physician, Delhi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The dental module is comprehensive and intuitive. Digital charting and treatment planning have reduced our documentation time by 60%."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PM</div>
+                        <div class="author-info">
+                            <h4>Dr. Priya Mehta</h4>
+                            <p>Dentist, Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Transform Your Practice?</h2>
+                <p>Join 500+ healthcare providers who trust VamiHealth for their digital health needs</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-white">Schedule a Demo</a>
+                    <a href="#" class="btn btn-outline-white">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>VamiHealth</h3>
+                    <p>Infusing Healthcare with Technology. Empowering healthcare providers with comprehensive digital solutions for modern medical practice.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="https://github.com/vamihealth" class="social-link">gh</a>
+                        <a href="#" class="social-link">tw</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#products">EMR / EHR</a></li>
+                        <li><a href="#products">TeleConsultation</a></li>
+                        <li><a href="#products">Gyne & Obstetrics</a></li>
+                        <li><a href="#products">Dental Solution</a></li>
+                        <li><a href="#products">ABDM SaaS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 VamiHealth (DCHIKITSA PRIVATE LIMITED). All Rights Reserved. CIN: U72900KA2021PTC146399</p>
+                <p>SRI ARCADE LAYOUT, VIDYARANYAPURA, BENGALURU, KA 560097</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (basic implementation)
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
